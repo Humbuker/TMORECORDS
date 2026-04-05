@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>SnotRecords — Артисты</title>
+    <link rel="stylesheet" href="pagethree.css">
+</head>
+<body>
+
+    <!-- фоновое изображение -->
+    <img src="img/phone.png" id="back" alt="background">
+    
+    <!-- полупрозрачный оверлей -->
+    <div class="bg-overlay"></div>
+
+    <div class="content-wrapper">
+        <!-- шапка с навигацией -->
+        <header>
+            <nav>
+                <ul>
+                    <li><a href="pagetwo.html">Проекты</a></li>
+                    <li><a href="pagethree.html">Артисты</a></li>
+                    <li><a href="reliase.html">Релизы</a></li>
+                    <li><a href="contacts.html">Профиль</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Логотип SNOT (ссылка на главную) -->
+        <a href="index.html" id="logo-link">
+            <img src="img/SNOT.png" id="logo" alt="SnotRecords logo">
+        </a>
+
+        <!-- заголовок страницы -->
+        <div class="page-title">
+            <h1 class="artists-title">Артисты</h1>
+            <p class="artists-subtitle">Талантливые исполнители нашего лейбла</p>
+        </div>
+
+        <!-- контейнер с карточками артистов -->
+        <div class="container">
+            <a href="https://music.yandex.ru/artist/24282280?utm_source=desktop&utm_medium=copy_link" target="_blank" rel="noopener noreferrer" class="artist-card-link">
+                <div class="artist-card" id="artist1">
+                    <div class="card-image" style="background-image: url('img/cover4.png');"></div>
+                    <div class="card-overlay">
+                        <div class="card-content">
+                            <h3 class="artist-name">Хэви Эксплейн</h3>
+                            <p class="artist-genre">Punk-Rock</p>
+                            <div class="listen-btn">Слушать на Яндекс.Музыке</div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            
+            <a href="https://music.yandex.ru/artist/19320950?utm_source=desktop&utm_medium=copy_link" target="_blank" rel="noopener noreferrer" class="artist-card-link">
+                <div class="artist-card" id="artist2">
+                    <div class="card-image" style="background-image: url('img/cover5.png');"></div>
+                    <div class="card-overlay">
+                        <div class="card-content">
+                            <h3 class="artist-name">Модуль комфорта</h3>
+                            <p class="artist-genre">Alternative / Rock</p>
+                            <div class="listen-btn">Слушать на Яндекс.Музыке</div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            
+            <a href="https://music.yandex.ru/artist/22765173?utm_source=desktop&utm_medium=copy_link" target="_blank" rel="noopener noreferrer" class="artist-card-link">
+                <div class="artist-card" id="artist3">
+                    <div class="card-image" style="background-image: url('img/cover6.png');"></div>
+                    <div class="card-overlay">
+                        <div class="card-content">
+                            <h3 class="artist-name">Solussss</h3>
+                            <p class="artist-genre">Punk-Rock / Alternative</p>
+                            <div class="listen-btn">Слушать на Яндекс.Музыке</div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+        <!-- фиксированные соцсети -->
+        <div class="social-links">
+            <a href="#" target="_blank" aria-label="VKontakte">
+                <img src="img/vk.png" class="social-icon" alt="VK">
+            </a>
+            <a href="#" target="_blank" aria-label="Telegram">
+                <img src="img/tg.png" class="social-icon social-icon-tg" alt="Telegram">
+            </a>
+            <a href="#" target="_blank" aria-label="YouTube">
+                <img src="img/yt.png" class="social-icon" alt="YouTube">
+            </a>
+        </div>
+    </div>
+
+    <script src="pagethree.js"></script>
+</body>
+</html>

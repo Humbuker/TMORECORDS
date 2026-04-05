@@ -1,0 +1,743 @@
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap');
+
+/* ---------------------- RESET & BASE ---------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Ubuntu', sans-serif;
+    text-decoration: none;
+}
+
+body {
+    background: #0a0c0f;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ----- ФОНОВОЕ ИЗОБРАЖЕНИЕ (адаптивное) ----- */
+#back {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Полупрозрачный оверлей для лучшей читаемости */
+.bg-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Основной контейнер контента */
+.content-wrapper {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ----- HEADER / НАВИГАЦИЯ (резиновая) ----- */
+header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 20;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    background: transparent;
+}
+
+nav {
+    width: auto;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: clamp(12px, 3vw, 40px);
+    list-style: none;
+}
+
+nav ul li a {
+    color: white;
+    font-size: clamp(18px, 4vw, 30px);
+    font-weight: 500;
+    padding: 8px 12px;
+    transition: 0.2s ease;
+    letter-spacing: 0.5px;
+    backdrop-filter: blur(2px);
+    border-radius: 8px;
+}
+
+nav ul li a:hover {
+    background: rgba(255, 255, 255, 0.15);
+    text-shadow: 0 0 6px rgba(0, 0, 0, 0.5);
+}
+
+/* ----- ЛОГОТИП SNOT (верхний) ----- */
+#logo-link {
+    position: relative;
+    z-index: 10;
+    width: fit-content;
+    display: inline-block;
+    top: 30px;
+    left: 5%;
+}
+
+#logo {
+    width: clamp(100px, 25vw, 180px);
+    height: auto;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+#logo:hover {
+    transform: scale(1.02);
+}
+
+/* ----- ЗАГОЛОВОК СТРАНИЦЫ ----- */
+.page-title {
+    text-align: center;
+    margin-top: 120px;
+    margin-bottom: 50px;
+    padding: 0 20px;
+}
+
+.contacts-title {
+    color: white;
+    font-size: clamp(36px, 8vw, 80px);
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 20px;
+    animation: fadeInDown 0.8s ease-out;
+}
+
+.contacts-subtitle {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: clamp(14px, 3vw, 20px);
+    font-weight: 400;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.5;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+/* ----- КОНТАКТНЫЕ КАРТОЧКИ ----- */
+.contacts-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(25px, 5vw, 50px);
+    padding: 20px 5%;
+    margin: 0 auto;
+    max-width: 1200px;
+}
+
+.contact-card {
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    border-radius: 20px;
+    padding: 30px 25px;
+    text-align: center;
+    min-width: 220px;
+    flex: 1;
+    transition: all 0.3s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255, 255, 255, 0.6);
+    background: rgba(0, 0, 0, 0.7);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.contact-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.contact-label {
+    color: white;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.contact-value {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 16px;
+    transition: color 0.3s ease;
+    display: inline-block;
+}
+
+.contact-value:hover {
+    color: white;
+}
+
+/* ----- СОЦИАЛЬНЫЕ СЕТИ (блок в центре) ----- */
+.social-section {
+    text-align: center;
+    padding: 40px 5%;
+    margin-top: 20px;
+}
+
+.social-title {
+    color: white;
+    font-size: clamp(24px, 5vw, 36px);
+    font-weight: 600;
+    margin-bottom: 35px;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.social-icons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(30px, 6vw, 60px);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.social-icon-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    border-radius: 20px;
+    padding: 25px 40px;
+    transition: all 0.3s ease;
+}
+
+.social-icon-link:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255, 255, 255, 0.6);
+    background: rgba(0, 0, 0, 0.7);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.social-img {
+    width: 55px;
+    height: auto;
+    transition: transform 0.3s ease;
+}
+
+.social-icon-link:hover .social-img {
+    transform: scale(1.1);
+}
+
+.social-icon-link span {
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* ----- РАМКА И НИЖНИЙ ТЕКСТ ----- */
+#frame-one {
+    position: relative;
+    display: block;
+    width: min(85%, 400px);
+    height: auto;
+    margin: 40px auto 20px auto;
+    opacity: 0.7;
+}
+
+#bottomtext4 {
+    position: relative;
+    display: block;
+    margin: 0 auto 100px auto;
+    max-width: 90%;
+    height: auto;
+    opacity: 0.8;
+}
+
+/* ----- ФИКСИРОВАННЫЕ СОЦСЕТИ (как на других страницах) ----- */
+.social-links {
+    position: fixed;
+    right: clamp(15px, 4vw, 50px);
+    bottom: clamp(20px, 5vh, 60px);
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+    padding: 12px 12px;
+    border-radius: 60px;
+    align-items: center;
+    transition: all 0.2s;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+}
+
+.social-links a:hover {
+    transform: scale(1.1);
+}
+
+.social-icon {
+    width: clamp(32px, 7vw, 50px);
+    height: auto;
+    display: block;
+}
+
+.social-icon-tg {
+    width: clamp(28px, 6vw, 45px);
+}
+
+/* ========== АНИМАЦИИ ========== */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========== АДАПТИВНОСТЬ ========== */
+
+/* Планшеты и небольшие десктопы */
+@media (max-width: 1024px) {
+    header {
+        padding: 15px 4%;
+    }
+    
+    nav ul {
+        gap: 15px;
+    }
+    
+    nav ul li a {
+        font-size: clamp(16px, 3.8vw, 26px);
+        padding: 6px 10px;
+    }
+    
+    .page-title {
+        margin-top: 100px;
+        margin-bottom: 40px;
+    }
+    
+    .contact-card {
+        padding: 25px 20px;
+        min-width: 200px;
+    }
+    
+    .social-icon-link {
+        padding: 20px 35px;
+    }
+}
+
+/* Мобильные устройства */
+@media (max-width: 768px) {
+    header {
+        justify-content: center;
+        position: relative;
+        padding-top: 15px;
+        background: rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(4px);
+    }
+    
+    nav ul {
+        justify-content: center;
+        gap: 12px;
+    }
+    
+    nav ul li a {
+        font-size: 18px;
+        padding: 6px 12px;
+    }
+    
+    #logo-link {
+        position: relative;
+        top: 15px;
+        left: 0;
+        margin: 0 auto 10px auto;
+        display: flex;
+        justify-content: center;
+    }
+    
+    #logo {
+        width: 130px;
+    }
+    
+    .page-title {
+        margin-top: 30px;
+        margin-bottom: 30px;
+    }
+    
+    .contacts-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+    
+    .contact-card {
+        width: 100%;
+        max-width: 320px;
+        padding: 20px;
+    }
+    
+    .contact-icon {
+        font-size: 40px;
+    }
+    
+    .contact-label {
+        font-size: 18px;
+    }
+    
+    .contact-value {
+        font-size: 14px;
+    }
+    
+    .social-title {
+        font-size: 24px;
+        margin-bottom: 25px;
+    }
+    
+    .social-icons {
+        gap: 20px;
+    }
+    
+    .social-icon-link {
+        padding: 15px 25px;
+    }
+    
+    .social-img {
+        width: 40px;
+    }
+    
+    .social-icon-link span {
+        font-size: 14px;
+    }
+    
+    .social-links {
+        right: 12px;
+        bottom: 20px;
+        gap: 12px;
+        padding: 10px 8px;
+    }
+    
+    .social-icon {
+        width: 32px;
+    }
+    
+    .social-icon-tg {
+        width: 28px;
+    }
+    
+    #bottomtext4 {
+        margin-bottom: 80px;
+    }
+}
+
+/* Маленькие мобильные телефоны */
+@media (max-width: 480px) {
+    nav ul li a {
+        font-size: 14px;
+        padding: 4px 8px;
+    }
+    
+    nav ul {
+        gap: 6px;
+    }
+    
+    #logo {
+        width: 100px;
+    }
+    
+    .page-title {
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
+    
+    .contacts-subtitle {
+        font-size: 12px;
+        padding: 0 15px;
+    }
+    
+    .contact-card {
+        max-width: 280px;
+        padding: 18px;
+    }
+    
+    .contact-icon {
+        font-size: 36px;
+    }
+    
+    .contact-label {
+        font-size: 16px;
+    }
+    
+    .contact-value {
+        font-size: 13px;
+    }
+    
+    .social-title {
+        font-size: 20px;
+        margin-bottom: 20px;
+    }
+    
+    .social-icons {
+        gap: 15px;
+    }
+    
+    .social-icon-link {
+        padding: 12px 20px;
+    }
+    
+    .social-img {
+        width: 35px;
+    }
+    
+    .social-icon-link span {
+        font-size: 12px;
+    }
+    
+    .social-links {
+        right: 8px;
+        bottom: 15px;
+        gap: 10px;
+        padding: 8px 6px;
+    }
+    
+    .social-icon {
+        width: 28px;
+    }
+    
+    .social-icon-tg {
+        width: 24px;
+    }
+    
+    #bottomtext4 {
+        margin-bottom: 70px;
+    }
+}
+
+/* Очень маленькие экраны */
+@media (max-width: 360px) {
+    nav ul li a {
+        font-size: 12px;
+        padding: 4px 6px;
+    }
+    
+    #logo {
+        width: 80px;
+    }
+    
+    .contact-card {
+        max-width: 260px;
+        padding: 15px;
+    }
+    
+    .contact-icon {
+        font-size: 32px;
+    }
+    
+    .contact-label {
+        font-size: 15px;
+    }
+    
+    .contact-value {
+        font-size: 12px;
+    }
+    
+    .social-icon-link {
+        padding: 10px 15px;
+    }
+    
+    .social-img {
+        width: 30px;
+    }
+    
+    .social-icon-link span {
+        font-size: 11px;
+    }
+    
+    .social-links {
+        right: 5px;
+        bottom: 10px;
+        gap: 8px;
+        padding: 6px 5px;
+    }
+    
+    .social-icon {
+        width: 24px;
+    }
+    
+    .social-icon-tg {
+        width: 20px;
+    }
+}
+
+/* Широкие экраны */
+@media (min-width: 1600px) {
+    .contacts-container {
+        max-width: 1400px;
+        gap: 60px;
+    }
+    
+    .contact-card {
+        padding: 40px 35px;
+        min-width: 280px;
+    }
+    
+    .contact-icon {
+        font-size: 60px;
+    }
+    
+    .contact-label {
+        font-size: 24px;
+    }
+    
+    .contact-value {
+        font-size: 18px;
+    }
+    
+    .social-icons {
+        max-width: 1000px;
+        gap: 60px;
+    }
+    
+    .social-icon-link {
+        padding: 30px 50px;
+    }
+    
+    .social-img {
+        width: 65px;
+    }
+    
+    .social-icon-link span {
+        font-size: 18px;
+    }
+    
+    nav ul li a {
+        font-size: 32px;
+    }
+    
+    #logo {
+        width: 180px;
+    }
+    
+    .contacts-title {
+        font-size: 90px;
+    }
+    
+    .contacts-subtitle {
+        font-size: 22px;
+    }
+}
+
+/* Альбомная ориентация на мобильных */
+@media (max-height: 600px) and (orientation: landscape) {
+    .page-title {
+        margin-top: 60px;
+        margin-bottom: 20px;
+    }
+    
+    .contacts-container {
+        gap: 15px;
+        padding: 15px 5%;
+    }
+    
+    .contact-card {
+        padding: 15px;
+        min-width: 180px;
+    }
+    
+    .contact-icon {
+        font-size: 32px;
+    }
+    
+    .social-section {
+        padding: 20px 5%;
+    }
+    
+    .social-icons {
+        gap: 15px;
+    }
+    
+    .social-icon-link {
+        padding: 10px 20px;
+    }
+    
+    .social-img {
+        width: 35px;
+    }
+    
+    #logo-link {
+        top: 10px;
+    }
+    
+    #logo {
+        width: 100px;
+    }
+    
+    .social-links {
+        gap: 10px;
+        padding: 8px;
+    }
+    
+    .social-icon {
+        width: 28px;
+    }
+}
+
+/* Поддержка reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .contacts-title, .contacts-subtitle {
+        animation: none;
+    }
+}

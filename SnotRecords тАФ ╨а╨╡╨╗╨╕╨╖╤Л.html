@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>SnotRecords — Релизы</title>
+    <link rel="stylesheet" href="reliase.css">
+</head>
+<body>
+
+    <!-- фоновое изображение -->
+    <img src="img/phone.png" id="back" alt="background">
+    
+    <!-- полупрозрачный оверлей -->
+    <div class="bg-overlay"></div>
+
+    <div class="content-wrapper">
+        <!-- шапка с навигацией -->
+        <header>
+            <nav>
+                <ul>
+                    <li><a href="pagetwo.html">Проекты</a></li>
+                    <li><a href="pagethree.html">Артисты</a></li>
+                    <li><a href="reliase.html">Релизы</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Логотип SNOT (ссылка на главную) -->
+        <a href="index.html" id="logo-link">
+            <img src="img/SNOT.png" id="logo" alt="SnotRecords logo">
+        </a>
+
+        <!-- заголовок страницы -->
+        <div class="page-title">
+            <h1 class="releases-title">Релизы</h1>
+            <p class="releases-subtitle">Новые альбомы и синглы нашего лейбла</p>
+        </div>
+
+        <!-- контейнер с карточками релизов -->
+        <div class="container">
+            <a href="https://music.yandex.ru/album/40588980?utm_source=desktop&utm_medium=copy_link" target="_blank" rel="noopener noreferrer" class="release-card-link">
+                <div class="release-card">
+                    <div class="card-image" style="background-image: url('img/XD.png');"></div>
+                    <div class="card-overlay">
+                        <div class="card-content">
+                            <h3 class="release-title">Альбом XD</h3>
+                            <p class="release-artist">Название исполнителя</p>
+                            <div class="listen-btn">Слушать на Яндекс.Музыке</div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            
+            <a href="https://music.yandex.ru/album/40475747?utm_source=web&utm_medium=copy_link" target="_blank" rel="noopener noreferrer" class="release-card-link">
+                <div class="release-card">
+                    <div class="card-image" style="background-image: url('img/solusss.png');"></div>
+                    <div class="card-overlay">
+                        <div class="card-content">
+                            <h3 class="release-title">Альбом Solusss</h3>
+                            <p class="release-artist">Название исполнителя</p>
+                            <div class="listen-btn">Слушать на Яндекс.Музыке</div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+        <!-- фиксированные соцсети -->
+        <div class="social-links">
+            <a href="#" target="_blank" aria-label="VKontakte">
+                <img src="img/vk.png" class="social-icon" alt="VK">
+            </a>
+            <a href="#" target="_blank" aria-label="Telegram">
+                <img src="img/tg.png" class="social-icon social-icon-tg" alt="Telegram">
+            </a>
+            <a href="#" target="_blank" aria-label="YouTube">
+                <img src="img/yt.png" class="social-icon" alt="YouTube">
+            </a>
+        </div>
+    </div>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body>
+</html>

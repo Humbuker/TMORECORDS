@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>SnotRecords — Контакты</title>
+    <link rel="stylesheet" href="contacts.css">
+</head>
+<body>
+
+    <!-- фоновое изображение -->
+    <img src="img/phone.png" id="back" alt="background">
+    
+    <!-- полупрозрачный оверлей -->
+    <div class="bg-overlay"></div>
+
+    <div class="content-wrapper">
+        <!-- шапка с навигацией -->
+        <header>
+            <nav>
+                <ul>
+                    <li><a href="pagetwo.html">Проекты</a></li>
+                    <li><a href="pagethree.html">Артисты</a></li>
+                    <li><a href="reliase.html">Релизы</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Логотип SNOT (ссылка на главную) -->
+        <a href="index.html" id="logo-link">
+            <img src="img/SNOT.png" id="logo" alt="SnotRecords logo">
+        </a>
+
+        <!-- заголовок страницы -->
+        <div class="page-title">
+            <h1 class="contacts-title">Контакты</h1>
+            <p class="contacts-subtitle">Свяжитесь с нами любым удобным способом</p>
+        </div>
+
+        <!-- контактные карточки -->
+        <div class="contacts-container">
+            <div class="contact-card">
+                <div class="contact-icon">📧</div>
+                <h3 class="contact-label">Email</h3>
+                <a href="mailto:snotrecords@mail.ru" class="contact-value">snotrecords@mail.ru</a>
+            </div>
+            
+            <div class="contact-card">
+                <div class="contact-icon">📞</div>
+                <h3 class="contact-label">Телефон</h3>
+                <a href="tel:+71234567890" class="contact-value">+7 (123) 456-78-90</a>
+            </div>
+            
+            <div class="contact-card">
+                <div class="contact-icon">📍</div>
+                <h3 class="contact-label">Адрес</h3>
+                <p class="contact-value">г. Москва, ул. Тверская, д. 15</p>
+            </div>
+        </div>
+
+        <!-- социальные сети -->
+        <div class="social-section">
+            <h2 class="social-title">Мы в соцсетях</h2>
+            <div class="social-icons">
+                <a href="#" target="_blank" class="social-icon-link">
+                    <img src="img/vk.png" alt="VK" class="social-img">
+                    <span>VKontakte</span>
+                </a>
+                <a href="#" target="_blank" class="social-icon-link">
+                    <img src="img/tg.png" alt="Telegram" class="social-img">
+                    <span>Telegram</span>
+                </a>
+                <a href="#" target="_blank" class="social-icon-link">
+                    <img src="img/yt.png" alt="YouTube" class="social-img">
+                    <span>YouTube</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- рамка и нижний текст -->
+        <img src="img/Frame 1.png" id="frame-one" alt="frame decoration">
+        <img src="img/bottomtext4.png" id="bottomtext4" alt="bottom text">
+        
+        <!-- фиксированные соцсети (как на других страницах) -->
+        <div class="social-links">
+            <a href="#" target="_blank" aria-label="VKontakte">
+                <img src="img/vk.png" class="social-icon" alt="VK">
+            </a>
+            <a href="#" target="_blank" aria-label="Telegram">
+                <img src="img/tg.png" class="social-icon social-icon-tg" alt="Telegram">
+            </a>
+            <a href="#" target="_blank" aria-label="YouTube">
+                <img src="img/yt.png" class="social-icon" alt="YouTube">
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

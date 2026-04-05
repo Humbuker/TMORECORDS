@@ -1,0 +1,447 @@
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap');
+
+/* ---------------------- RESET & BASE ---------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Ubuntu', sans-serif;
+    text-decoration: none;
+}
+
+body {
+    background: #0a0c0f;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ----- ФОНОВОЕ ИЗОБРАЖЕНИЕ (адаптивное) ----- */
+#back {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Полупрозрачный оверлей для лучшей читаемости */
+.bg-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Основной контейнер контента */
+.content-wrapper {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ----- HEADER / НАВИГАЦИЯ (резиновая) ----- */
+header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 20;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    background: transparent;
+}
+
+nav {
+    width: auto;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: clamp(12px, 3vw, 40px);
+    list-style: none;
+}
+
+nav ul li a {
+    color: white;
+    font-size: clamp(18px, 4vw, 30px);
+    font-weight: 500;
+    padding: 8px 12px;
+    transition: 0.2s ease;
+    letter-spacing: 0.5px;
+    backdrop-filter: blur(2px);
+    border-radius: 8px;
+}
+
+nav ul li a:hover {
+    background: rgba(255, 255, 255, 0.15);
+    text-shadow: 0 0 6px rgba(0, 0, 0, 0.5);
+}
+
+/* ----- ЛОГОТИП SNOT (верхний) ----- */
+#logo {
+    position: relative;
+    z-index: 10;
+    width: clamp(100px, 25vw, 180px);
+    height: auto;
+    top: 30px;
+    left: 5%;
+    margin-bottom: 20px;
+}
+
+/* ----- ГЕРО-СЕКЦИЯ (центральные элементы) ----- */
+.hero-section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 5;
+    padding: 80px 5% 100px 5%;
+    gap: 40px;
+}
+
+/* Текст TMO сверху по центру */
+.tmo-small {
+    position: relative;
+    width: 100%;
+    text-align: center;
+}
+
+.tmo-small-title {
+    color: white;
+    font-size: clamp(32px, 8vw, 80px);
+    font-weight: 700;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    text-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: inline-block;
+    animation: fadeInDown 0.8s ease-out;
+}
+
+/* Центрированный текст TMO RECORDS снизу */
+.center-text {
+    position: relative;
+    width: 100%;
+    text-align: center;
+}
+
+.tmo-title {
+    color: white;
+    font-size: clamp(100px, 7vw, 70px);
+    font-weight: 800;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    animation: fadeInUp 0.8s ease-out;
+    background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    display: inline-block;
+    top: 130px;
+}
+
+.tmo-title::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #fff, transparent);
+}
+
+/* Анимации */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ----- СОЦИАЛЬНЫЕ СЕТИ (фиксированный блок) ----- */
+.social-links {
+    position: fixed;
+    right: clamp(15px, 4vw, 50px);
+    bottom: clamp(20px, 5vh, 60px);
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    padding: 12px 12px;
+    border-radius: 60px;
+    align-items: center;
+    transition: all 0.2s;
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+}
+
+.social-links a:hover {
+    transform: scale(1.1);
+}
+
+/* Иконки соцсетей */
+.social-icon {
+    width: clamp(32px, 7vw, 50px);
+    height: auto;
+    display: block;
+}
+
+/* Специальная корректировка для Telegram */
+.social-icon-tg {
+    width: clamp(28px, 6vw, 45px);
+}
+
+/* ========== АДАПТИВНОСТЬ ========== */
+
+/* Планшеты и небольшие десктопы */
+@media (max-width: 1024px) {
+    header {
+        padding: 15px 4%;
+    }
+    
+    nav ul {
+        gap: 15px;
+    }
+    
+    nav ul li a {
+        font-size: clamp(16px, 3.8vw, 26px);
+        padding: 6px 10px;
+    }
+    
+    .hero-section {
+        padding: 70px 4% 80px 4%;
+        gap: 35px;
+    }
+}
+
+/* Мобильные устройства (планшеты вертикально) */
+@media (max-width: 768px) {
+    header {
+        justify-content: center;
+        position: relative;
+        padding-top: 15px;
+        background: rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(4px);
+    }
+    
+    nav ul {
+        justify-content: center;
+        gap: 12px;
+    }
+    
+    nav ul li a {
+        font-size: 18px;
+        padding: 6px 12px;
+    }
+    
+    #logo {
+        position: relative;
+        top: 15px;
+        left: 0;
+        margin: 0 auto 10px auto;
+        display: block;
+        width: 130px;
+    }
+    
+    .hero-section {
+        padding-top: 20px;
+        min-height: auto;
+        margin-top: 20px;
+        padding: 40px 4% 60px 4%;
+        gap: 30px;
+    }
+    
+    .social-links {
+        right: 12px;
+        bottom: 20px;
+        gap: 12px;
+        padding: 10px 8px;
+        background: rgba(0, 0, 0, 0.6);
+    }
+    
+    .social-icon {
+        width: 32px;
+    }
+    
+    .social-icon-tg {
+        width: 28px;
+    }
+}
+
+/* Маленькие мобильные телефоны */
+@media (max-width: 480px) {
+    nav ul li a {
+        font-size: 14px;
+        padding: 4px 8px;
+    }
+    
+    nav ul {
+        gap: 6px;
+    }
+    
+    #logo {
+        width: 100px;
+        top: 8px;
+    }
+    
+    .hero-section {
+        padding: 30px 3% 50px 3%;
+        gap: 25px;
+    }
+    
+    .tmo-title::after {
+        bottom: -10px;
+        width: 80%;
+    }
+    
+    .social-links {
+        right: 8px;
+        bottom: 15px;
+        gap: 10px;
+        padding: 8px 6px;
+    }
+    
+    .social-icon {
+        width: 28px;
+    }
+    
+    .social-icon-tg {
+        width: 24px;
+    }
+}
+
+/* Очень маленькие экраны (до 360px) */
+@media (max-width: 360px) {
+    nav ul li a {
+        font-size: 12px;
+        padding: 4px 6px;
+    }
+    
+    #logo {
+        width: 80px;
+    }
+    
+    .hero-section {
+        padding: 25px 3% 40px 3%;
+        gap: 20px;
+    }
+    
+    .social-links {
+        right: 5px;
+        bottom: 10px;
+        gap: 8px;
+        padding: 6px 5px;
+    }
+    
+    .social-icon {
+        width: 24px;
+    }
+    
+    .social-icon-tg {
+        width: 20px;
+    }
+}
+
+/* Широкие экраны (от 1600px и выше) */
+@media (min-width: 1600px) {
+    .hero-section {
+        padding: 100px 5% 120px;
+        gap: 60px;
+    }
+    
+    nav ul li a {
+        font-size: 32px;
+    }
+    
+    #logo {
+        width: 180px;
+    }
+}
+
+/* Десктопы среднего размера */
+@media (min-width: 1200px) and (max-width: 1599px) {
+    .hero-section {
+        padding: 90px 5% 100px;
+        gap: 50px;
+    }
+}
+
+/* Альбомная ориентация на мобильных */
+@media (max-height: 600px) and (orientation: landscape) {
+    .hero-section {
+        min-height: auto;
+        padding: 60px 5% 40px;
+        gap: 20px;
+    }
+    
+    #logo {
+        top: 10px;
+        width: 100px;
+    }
+    
+    .social-links {
+        gap: 10px;
+        padding: 8px;
+    }
+    
+    .social-icon {
+        width: 28px;
+    }
+}
+
+/* Поддержка темной темы и плавных переходов */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .tmo-title, .tmo-small-title {
+        animation: none;
+    }
+}

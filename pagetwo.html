@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>SnotRecords — Проекты</title>
+    <link rel="stylesheet" href="pagetwo.css">
+</head>
+<body>
+
+    <!-- фоновое изображение -->
+    <img src="img/phone.png" id="back" alt="background">
+    
+    <!-- полупрозрачный оверлей -->
+    <div class="bg-overlay"></div>
+
+    <div class="content-wrapper">
+        <!-- шапка с навигацией -->
+        <header>
+            <nav>
+                <ul>
+                    <li><a href="pagetwo.html">Проекты</a></li>
+                    <li><a href="pagethree.html">Артисты</a></li>
+                    <li><a href="reliase.html">Релизы</a></li>
+                    <li><a href="contacts.html">Профиль</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Логотип SNOT -->
+        <a href="index.html" id="logo-link">
+            <img src="img/SNOT.png" id="logo" alt="SnotRecords logo">
+        </a>
+
+        <!-- заголовок страницы -->
+        <div class="page-title">
+            <h1 class="projects-title">Проекты</h1>
+            <p class="projects-subtitle">Популярные альбомы артистов, которые были записаны на нашем лейбле</p>
+        </div>
+
+        <!-- контейнер с обложками альбомов -->
+        <div class="container">
+            <div class="cover" id="cover1" data-audio="audio1.mp3">
+                <div class="cover-image" style="background-image: url('img/cover1.png');"></div>
+                <div class="cover-overlay">
+                    <div class="play-icon">▶</div>
+                    <div class="cover-title">Хлам души - Xd</div>
+                </div>
+            </div>
+            <div class="cover" id="cover2" data-audio="audio2.mp3">
+                <div class="cover-image" style="background-image: url('img/cover2.png');"></div>
+                <div class="cover-overlay">
+                    <div class="play-icon">▶</div>
+                    <div class="cover-title">Хайрулай - Симфония 2</div>
+                </div>
+            </div>
+            <div class="cover" id="cover3" data-audio="audio3.mp3">
+                <div class="cover-image" style="background-image: url('img/cover3.png');"></div>
+                <div class="cover-overlay">
+                    <div class="play-icon">▶</div>
+                    <div class="cover-title">Solussss - Право</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- аудио плеер -->
+        <audio id="audioPlayer" controls></audio>
+        
+        <!-- фиксированные соцсети -->
+        <div class="social-links">
+            <a href="#" target="_blank" aria-label="VKontakte">
+                <img src="img/vk.png" class="social-icon" alt="VK">
+            </a>
+            <a href="#" target="_blank" aria-label="Telegram">
+                <img src="img/tg.png" class="social-icon social-icon-tg" alt="Telegram">
+            </a>
+            <a href="#" target="_blank" aria-label="YouTube">
+                <img src="img/yt.png" class="social-icon" alt="YouTube">
+            </a>
+        </div>
+    </div>
+
+    <script src="scryptone.js"></script>
+</body>
+</html>
